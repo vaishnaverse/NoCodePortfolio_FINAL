@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ data.name }} - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI'; }
+        .hero { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 100px 20px; text-align: center; }
+        .section { padding: 60px 20px; }
+        .project-card { transition: 0.3s; }
+        .project-card:hover { transform: translateY(-8px); }
+        .skill-badge { background:#1e3c72; color:white; padding:6px 14px; border-radius:50px; margin:4px; display:inline-block; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        {% if data.profile_image %}<img src="{{ data.profile_image }}" class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover;border:4px solid white;">{% endif %}
+        <h1>{{ data.name }}</h1>
+        <p class="lead">{{ data.tagline }}</p>
+        {% if data.location %}<p><i>📍 {{ data.location }}</i></p>{% endif %}
+    </div>
+
+    <div class="container section">
+        <h2>About Me</h2>
+        <p>{{ data.about }}</p>
+        <div class="row mt-4">
+            {% if data.email %}<div class="col-md-4"><strong>📧 Email:</strong> {{ data.email }}</div>{% endif %}
+            {% if data.phone %}<div class="col-md-4"><strong>📞 Phone:</strong> {{ data.phone }}</div>{% endif %}
+            {% if data.linkedin %}<div class="col-md-4"><a href="{{ data.linkedin }}" target="_blank"><strong>🔗 LinkedIn</strong></a></div>{% endif %}
+        </div>
+    </div>
+
+    {% if data.skills %}
+    <div class="container section" style="background:#f8f9fa;">
+        <h2>Skills</h2>
+        {% for skill in data.skills.split(',') %}
+        <span class="skill-badge">{{ skill.strip() }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.experience %}
+    <div class="container section">
+        <h2>Experience</h2>
+        <p>{{ data.experience }}</p>
+    </div>
+    {% endif %}
+
+    {% if data.education %}
+    <div class="container section" style="background:#f8f9fa;">
+        <h2>Education</h2>
+        <p>{{ data.education }}</p>
+    </div>
+    {% endif %}
+
+    <div class="container section">
+        <h2>Projects</h2>
+        <div class="row">
+            {% for i in range(1, 10) %}
+            {% set title = data.get('project_title_' ~ i) %}
+            {% if title %}
+            <div class="col-md-4 mb-4">
+                <div class="card project-card shadow h-100">
+                    <div class="card-body">
+                        <h5>{{ title }}</h5>
+                        <p>{{ data.get('project_desc_' ~ i, '') }}</p>
+                        {% if data.get('project_link_' ~ i) %}
+                        <a href="{{ data.get('project_link_' ~ i) }}" target="_blank" class="btn btn-dark btn-sm">View Project</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="text-center p-4 bg-dark text-white">
+        {% if data.github %}<a href="{{ data.github }}" target="_blank" class="text-white me-3">GitHub</a>{% endif %}
+        {% if data.portfolio_link %}<a href="{{ data.portfolio_link }}" target="_blank" class="text-white me-3">Website</a>{% endif %}
+        <br><br>© 2026 {{ data.name }}
+    </div>
+</body>
+</html>

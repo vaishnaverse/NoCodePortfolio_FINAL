@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Smart Portfolio Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: #0f172a;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 70px 40px;
+            border-radius: 20px;
+        }
+
+        .btn-main {
+            background: white;
+            color: #4f46e5;
+            font-weight: 500;
+            padding: 10px 25px;
+            border-radius: 30px;
+        }
+
+        .btn-main:hover {
+            background: #e0e7ff;
+        }
+
+        .card-clean {
+            border: none;
+            border-radius: 18px;
+            padding: 25px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .card-clean:hover {
+            transform: translateY(-5px);
+        }
+
+        .upload-area {
+            border: 2px dashed #c7d2fe;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background: #eef2ff;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            background: #e0e7ff;
+        }
+
+        .upload-area input {
+            border: none;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .small-text {
+            font-size: 14px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <span class="navbar-brand text-white">Smart Portfolio Builder</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <!-- HERO -->
+        <div class="hero text-center mb-5">
+            <h2 class="fw-semibold">Welcome, {{ session['username'] }} 👋</h2>
+            <p class="mt-2">Build, upload, and deploy your portfolio in minutes.</p>
+
+            <a href="{{ url_for('portfolio_templates') }}" class="btn btn-main mt-3">
+                🚀 Create Portfolio
+            </a>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="row g-4">
+
+            <!-- LEFT INFO -->
+            <div class="col-md-6">
+                <div class="card-clean h-100">
+                    <h5 class="section-title">✨ How it works</h5>
+
+                    <ul class="small-text mt-3">
+                        <li>1. Choose a template</li>
+                        <li>2. Fill your details</li>
+                        <li>3. Upload or download files</li>
+                        <li>4. Push directly to GitHub 🚀</li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('portfolio_templates') }}" class="btn btn-dark w-100">
+                            Start Building
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT GITHUB DEPLOY -->
+            <div class="col-md-6">
+                <div class="card-clean">
+
+                    <h5 class="section-title">🌍 Deploy to GitHub</h5>
+                    <p class="small-text">Upload your portfolio files or ZIP and deploy instantly.</p>
+
+                    <!-- CONNECT -->
+                    <a href="{{ url_for('github_login') }}" class="btn btn-outline-dark w-100 mb-3">
+                        🔗 Connect GitHub Account
+                    </a>
+
+                    <!-- LOGOUT GITHUB -->
+                    <a href="https://github.com/logout" target="_blank" class="btn btn-warning w-100 mb-3">
+                        🔄 Logout from GitHub
+                    </a>
+
+                    <!-- FORM -->
+                    <form action="/push_to_github" method="POST" enctype="multipart/form-data">
+
+                        <!-- Repo -->
+                        <input type="text" name="repo_name" class="form-control mb-3"
+                            placeholder="Repository name (e.g. my-portfolio)" required>
+
+                        <!-- Upload -->
+                        <label class="upload-area w-100 mb-3">
+                            <div>📁 Click to upload or drag files</div>
+                            <div class="small-text">Supports multiple files or ZIP</div>
+                            <input type="file" name="files" webkitdirectory multiple>
+                        </label>
+
+                        <!-- Button -->
+                        <button class="btn btn-success w-100">
+                            🚀 Upload & Push to GitHub
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="text-center mt-5 p-4 text-muted small-text">
+        © 2026 Smart Portfolio Builder — No Code. Just Build 🚀
+    </div>
+
+</body>
+
+</html>
